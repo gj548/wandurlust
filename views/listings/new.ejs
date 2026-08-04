@@ -1,0 +1,96 @@
+<%layout("/layouts/boilerplate")%>
+
+<div class="row">
+  <div class="col-8 offset-2">
+    <!-- <br>
+    <br> -->
+    <h3>Create a New Listing</h3>
+
+    <form
+      action="/listings"
+      method="post"
+      novalidate
+      class="needs-validation"
+      enctype="multipart/form-data"
+    >
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input
+          type="text"
+          name="listing[title]"
+          id="title"
+          placeholder="Enter title"
+          class="form-control"
+          required
+        />
+
+        <div class="valid-feedback">Title Looks good!</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="description" class="form-label">Desceiption</label>
+        <textarea
+          name="listing[description]"
+          id="desceiption"
+          class="form-control"
+          placeholder="Enter a firey description"
+          required
+        ></textarea>
+        <div class="invalid-feedback">Please provide a short description.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="image" class="form-label">Upload Listing Image</label>
+        <input
+          type="file"
+          name="listing[image]"
+          id="image"
+          class="form-control"
+        />
+      </div>
+
+      <div class="row">
+        <div class="mb-3 col-md-4">
+          <label for="price" class="form-label">Price</label>
+          <input
+            type="number"
+            name="listing[price]"
+            id="price"
+            placeholder="1200"
+            class="form-control"
+            required
+          />
+          <div class="invalid-feedback">Please provide a valid price.</div>
+        </div>
+
+        <div class="mb-3 col-md-8">
+          <label for="country" class="form-label">country</label>
+          <input
+            type="text"
+            name="listing[country]"
+            id="country"
+            placeholder="India"
+            class="form-control"
+            required
+          />
+          <div class="invalid-feedback">Please provide a valid country.</div>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label for="location" class="form-label">Location</label>
+        <input
+          type="text"
+          name="listing[location]"
+          id="location"
+          placeholder="Uttrakhand,Bhimtal "
+          class="form-control"
+          required
+        />
+        <div class="invalid-feedback">Please provide a valid Location.</div>
+      </div>
+
+      <button class="btn add-btn mt-3 mb-3">Add</button>
+      <br /><br />
+    </form>
+  </div>
+</div>
