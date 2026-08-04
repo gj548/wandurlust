@@ -24,6 +24,7 @@ const Listing = require("./models/listing");
 
 
 const dbUrl = process.env.ATLASDB_URL;
+console.log(dbUrl);
 
 main()
   .then(() => {
