@@ -15,7 +15,7 @@ const {
   deleteListing,
 } = require("../controllers/listing");
 const multer = require("multer");
-const { storage } = require("../cloudconfig.js");
+const { storage } = require("../cloudConfig.js");
 const upload = multer({ storage });
 
 //index,create
