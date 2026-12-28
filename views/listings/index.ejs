@@ -6,6 +6,7 @@
 #filters {
   scrollbar-width: none;
   min-width: 0;
+  padding-top: 5px; /* Added */
 }
 
 #filters::-webkit-scrollbar {
@@ -22,10 +23,14 @@
   opacity: 0.8;
   border-bottom: 2px solid transparent;
   white-space: nowrap;
+  padding-bottom: 5px; /* Added */
 }
 
 .filter i {
   font-size: 1.3rem;
+  color: #555; /* Added */
+  display: inline-block; /* Added */
+  margin-bottom: 5px; /* Added */
 }
 
 .filter p {
@@ -40,6 +45,11 @@
   color: #222;
   opacity: 1;
   border-bottom-color: #222;
+}
+
+.filter:hover i,
+.filter.active i {
+  color: #222;
 }
 
 /* Tax toggle */
@@ -72,7 +82,7 @@
 <div class="d-flex flex-column flex-md-row align-items-md-center gap-3 py-3 mb-4 border-bottom">
 
   <!-- FILTER CATEGORIES -->
-  <div id="filters" class="d-flex align-items-center gap-4 overflow-auto flex-grow-1">
+  <div id="filters" class="d-flex align-items-center gap-4 flex-grow-1">
 
     <div class="filter text-center">
       <i class="fa-solid fa-fire"></i>

@@ -133,16 +133,7 @@ body{
 }
 
 
-.category-btn {
-  padding: 12px 5px;
-  border-radius: 10px;
-}
 
-.category-btn.active {
-  background-color: #222;
-  color: white;
-  border-color: #222;
-}
 
 
 
