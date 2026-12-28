@@ -1,0 +1,225 @@
+<%layout("/layouts/boilerplate")%>
+<style>
+
+
+/* Hide scrollbar */
+#filters {
+  scrollbar-width: none;
+  min-width: 0;
+}
+
+#filters::-webkit-scrollbar {
+  display: none;
+}
+
+/* Filter styling */
+.filter {
+  flex-shrink: 0;
+  min-width: 75px;
+  text-align: center;
+  color: #717171;
+  cursor: pointer;
+  opacity: 0.8;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+
+.filter i {
+  font-size: 1.3rem;
+}
+
+.filter p {
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin: 0.5rem 0;
+}
+
+/* Hover and active effect */
+.filter:hover,
+.filter.active {
+  color: #222;
+  opacity: 1;
+  border-bottom-color: #222;
+}
+
+/* Tax toggle */
+.text-toggle {
+  background-color: #fff;
+}
+
+.text-toggle label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.text-toggle .form-check-input {
+  cursor: pointer;
+}
+
+</style>
+
+  <body>
+
+    <!-- <h1>All Listings</h1>
+    <form action="/listings/new" method="GET">
+      <button>Create new listings</button>
+    </form> -->
+
+
+
+
+
+<div class="d-flex flex-column flex-md-row align-items-md-center gap-3 py-3 mb-4 border-bottom">
+
+  <!-- FILTER CATEGORIES -->
+  <div id="filters" class="d-flex align-items-center gap-4 overflow-auto flex-grow-1">
+
+    <div class="filter text-center">
+      <i class="fa-solid fa-fire"></i>
+      <p>Trending</p>
+    </div>
+
+    <div class="filter text-center">
+      <i class="fa-solid fa-bed"></i>
+      <p>Rooms</p>
+    </div>
+
+    <div class="filter text-center">
+      <i class="fa-solid fa-mountain-city"></i>
+      <p>Iconic Cities</p>
+    </div>
+
+    <div class="filter text-center">
+      <i class="fa-solid fa-mountain"></i>
+      <p>Mountains</p>
+    </div>
+
+    <div class="filter text-center">
+      <i class="fa-brands fa-fort-awesome"></i>
+      <p>Castles</p>
+    </div>
+
+    <div class="filter text-center">
+      <i class="fa-solid fa-person-swimming"></i>
+      <p>Amazing Pools</p>
+    </div>
+
+    <div class="filter text-center">
+      <i class="fa-solid fa-campground"></i>
+      <p>Camping</p>
+    </div>
+
+    <div class="filter text-center">
+      <i class="fa-solid fa-cow"></i>
+      <p>Farms</p>
+    </div>
+
+    <div class="filter text-center">
+      <i class="fa-regular fa-snowflake"></i>
+      <p>Arctic</p>
+    </div>
+
+    <div class="filter text-center">
+      <i class="fa-solid fa-igloo"></i>
+      <p>Domes</p>
+    </div>
+
+    <div class="filter text-center">
+      <i class="fa-solid fa-ship"></i>
+      <p>Boats</p>
+    </div>
+
+  </div>
+
+  <!-- TAX TOGGLE -->
+  <div class="text-toggle border rounded-3 p-3 flex-shrink-0">
+    <div class="form-check form-switch mb-0">
+      <input
+        class="form-check-input"
+        type="checkbox"
+        role="switch"
+        id="switchCheckDefault"
+      >
+
+      <label class="form-check-label text-nowrap"
+        for="switchCheckDefault">
+        Display total after taxes
+      </label>
+    </div>
+  </div>
+
+</div>
+
+
+<div class="row row-cols-lg-5 row-cols-md-2 row-cols-sm-1 row-cols-1 g-4">
+
+    <% for(let listing of allListings) { %>
+
+        <div class="col">
+            <a href="/listings/<%= listing._id %>" class="listing-links">
+
+                <div class="card listing-card">
+
+                    <img
+                        src="<%= listing.image.url %>"
+                        class="card-img-top"
+                        alt="listing_image"
+                    />
+
+                    <div class="card-img-overlay"></div>
+
+                    <div class="card-body">
+                        <p class="card-text">
+                            <b><%= listing.title %></b>
+                            <br>
+
+                            &#8377;<%= listing.price?.toLocaleString("en-IN") %>/night
+
+                           <i class="tax-info" style="display: none;">&nbsp; +18% GST</i>
+                        </p>
+                    </div>
+
+                </div>
+
+            </a>
+        </div>
+
+    <% } %>
+
+</div>
+
+
+<script>
+
+   
+let filters = document.querySelectorAll(".filter");
+
+filters.forEach((filter) => {
+  filter.addEventListener("click", () => {
+    filters.forEach((f) => f.classList.remove("active"));
+    filter.classList.add("active");
+  });
+});
+
+
+
+
+let taxSwitch = document.getElementById("switchCheckDefault");
+
+taxSwitch.addEventListener("click", () => {
+  let taxinfo = document.getElementsByClassName("tax-info");
+
+  for (let info of taxinfo) {
+    if (taxSwitch.checked) {
+      info.style.display = "inline";
+    } else {
+      info.style.display = "none";
+    }
+  }
+});
+
+
+</script>
+
+  </body>
+

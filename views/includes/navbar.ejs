@@ -1,0 +1,91 @@
+
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top py-3">
+  <div class="container-fluid px-lg-5">
+
+    <!-- Logo -->
+    <a class="navbar-brand d-flex align-items-center gap-2" href="/listings">
+      <i class="fa-regular fa-compass fs-3 text-danger"></i>
+      <span class="fw-bold fs-4 text-danger">Wanderlust</span>
+    </a>
+
+    <!-- Mobile Toggle -->
+    <button
+      class="navbar-toggler shadow-none"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNavbar"
+      aria-controls="mainNavbar"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNavbar">
+
+      <!-- Search -->
+      <form
+        action="/listings/search"
+        method="GET"
+        class="mx-lg-auto my-3 my-lg-0"
+        style="width: 100%; max-width: 400px;"
+      >
+        <div class="input-group rounded-pill border shadow-sm overflow-hidden p-1">
+          <input
+            type="search"
+            name="search"
+            class="form-control border-0 shadow-none ps-3"
+            placeholder="Search destinations..."
+            required
+          >
+
+          <button
+            type="submit"
+            class="btn rounded-pill text-white px-3"
+            style="background-color: #fe424d;"
+          >
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </div>
+      </form>
+
+      <!-- Right Navigation -->
+      <div class="navbar-nav ms-lg-auto align-items-lg-center gap-lg-2">
+
+        <a class="nav-link fw-semibold text-dark" href="/listings">
+          Explore
+        </a>
+
+        <a class="nav-link fw-semibold text-dark" href="/listings/new">
+          <i class="fa-solid fa-house me-1"></i>
+          Wanderlust Your Home
+        </a>
+
+        <% if (!currUser) { %>
+          <a class="nav-link fw-semibold text-dark" href="/signup">
+            Sign up
+          </a>
+
+          <a
+            class="btn rounded-pill px-4 py-2 text-white align-self-start align-self-lg-center"
+            style="background-color: #fe424d;"
+            href="/login"
+          >
+            Log in
+          </a>
+        <% } %>
+
+        <% if (currUser) { %>
+          <a
+            class="btn rounded-pill px-3 py-2 text-white align-self-start align-self-lg-center"
+            style="background-color: #fe424d;"
+            href="/logout"
+          >
+            Logout
+          </a>
+        <% } %>
+
+      </div>
+    </div>
+  </div>
+</nav>

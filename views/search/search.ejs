@@ -1,0 +1,92 @@
+
+<%- layout("layouts/boilerplate") %>
+
+<div class="container mt-4 mb-5">
+
+  <!-- Search Heading -->
+  <div class="mb-4">
+    <h3 class="fw-bold">
+      Search results for "<%= search %>"
+    </h3>
+
+    <p class="text-muted">
+      <%= allListings.length %> properties found
+    </p>
+  </div>
+
+  <!-- Listings -->
+  <div class="row row-cols-lg-4 row-cols-md-3 row-cols-sm-2 row-cols-1 g-4">
+
+    <% allListings.forEach((listing) => { %>
+
+      <div class="col">
+
+        <a
+          href="/listings/<%= listing._id %>"
+          class="text-decoration-none text-dark"
+        >
+
+          <div class="card border-0">
+
+            <img
+              src="<%= listing.image.url %>"
+              class="card-img-top rounded-4"
+              alt="<%= listing.title %>"
+              style="height: 250px; object-fit: cover;"
+            >
+
+            <div class="card-body px-0">
+
+              <div class="d-flex justify-content-between align-items-start">
+                <h6 class="fw-bold mb-1">
+                  <%= listing.title %>
+                </h6>
+              </div>
+
+              <p class="text-muted mb-1">
+                <%= listing.location %>, <%= listing.country %>
+              </p>
+
+              <p class="mb-1">
+                <span class="badge rounded-pill text-bg-light">
+                  <%= listing.category %>
+                </span>
+              </p>
+
+              <p class="mb-0">
+                <b>₹<%= listing.price.toLocaleString("en-IN") %></b>
+                / night
+              </p>
+
+            </div>
+          </div>
+
+        </a>
+
+      </div>
+
+    <% }) %>
+
+  </div>
+
+  <!-- No Results -->
+  <% if (allListings.length === 0) { %>
+
+    <div class="text-center py-5">
+      <i class="fa-solid fa-house-circle-exclamation fs-1 text-secondary"></i>
+
+      <h4 class="fw-bold mt-3">No listings found!</h4>
+
+      <p class="text-muted">
+        We couldn't find any properties matching "<%= search %>".
+        Try another destination.
+      </p>
+
+      <a href="/listings" class="btn btn-dark rounded-pill px-4">
+        Explore all listings
+      </a>
+    </div>
+
+  <% } %>
+
+</div>
